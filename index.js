@@ -17,6 +17,7 @@ let hardwares = [
 ];
 let proximoId = 4;
 
+<<<<<<< HEAD
 // GET /hardwares -> lista todos
 app.get('/hardwares', (req, res) => {
   res.status(200).json(hardwares);
@@ -29,6 +30,8 @@ app.get('/hardwares/:id', (req, res) => {
   res.status(200).json(item);
 });
 
+=======
+>>>>>>> f4bfeb2a11c94413b56c518dd58773376869a8a9
 app.listen(PORT, () => {
   console.log(`Servidor rodando em http://localhost:${PORT}`);
 });
