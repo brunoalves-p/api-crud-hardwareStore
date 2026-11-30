@@ -17,7 +17,17 @@ let hardwares = [
 ];
 let proximoId = 4;
 
-<<<<<<< HEAD
+// Valida os campos obrigatórios. Retorna a mensagem de erro ou null se estiver tudo certo
+function validar(corpo) {
+  if (!corpo.nome || String(corpo.nome).trim() === '') return 'O campo nome é obrigatório';
+  if (!corpo.categoria || String(corpo.categoria).trim() === '') return 'O campo categoria é obrigatório';
+  if (!corpo.marca || String(corpo.marca).trim() === '') return 'O campo marca é obrigatório';
+  if (corpo.quantidade === undefined || corpo.quantidade === null || corpo.quantidade === '' || isNaN(Number(corpo.quantidade)) || Number(corpo.quantidade) < 0) {
+    return 'O campo quantidade é obrigatório e deve ser um número maior ou igual a 0';
+  }
+  return null;
+}
+
 // GET /hardwares -> lista todos
 app.get('/hardwares', (req, res) => {
   res.status(200).json(hardwares);
@@ -30,8 +40,46 @@ app.get('/hardwares/:id', (req, res) => {
   res.status(200).json(item);
 });
 
-=======
->>>>>>> f4bfeb2a11c94413b56c518dd58773376869a8a9
+// POST /hardwares -> cadastra
+app.post('/hardwares', (req, res) => {
+  const erro = validar(req.body);
+  if (erro) return res.status(400).json({ erro });
+
+  const novo = {
+    id: proximoId++, // o id é gerado pela API
+    nome: req.body.nome.trim(),
+    categoria: req.body.categoria.trim(),
+    marca: req.body.marca.trim(),
+    quantidade: Number(req.body.quantidade),
+  };
+  hardwares.push(novo);
+  res.status(201).json(novo);
+});
+
+// PUT /hardwares/:id -> atualiza
+app.put('/hardwares/:id', (req, res) => {
+  const item = hardwares.find((h) => h.id === Number(req.params.id));
+  if (!item) return res.status(404).json({ erro: 'Hardware não encontrado' });
+
+  const erro = validar(req.body);
+  if (erro) return res.status(400).json({ erro });
+
+  item.nome = req.body.nome.trim();
+  item.categoria = req.body.categoria.trim();
+  item.marca = req.body.marca.trim();
+  item.quantidade = Number(req.body.quantidade);
+  res.status(200).json(item);
+});
+
+// DELETE /hardwares/:id -> remove
+app.delete('/hardwares/:id', (req, res) => {
+  const indice = hardwares.findIndex((h) => h.id === Number(req.params.id));
+  if (indice === -1) return res.status(404).json({ erro: 'Hardware não encontrado' });
+
+  hardwares.splice(indice, 1);
+  res.status(204).send();
+});
+
 app.listen(PORT, () => {
   console.log(`Servidor rodando em http://localhost:${PORT}`);
 });
