@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Estoque de Hardwares</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Estoque de Hardwares</h1>
+  </header>
+
+  <main>
+    <section class="cadastro">
+      <h2 id="titulo-form">Novo hardware</h2>
+      <p id="mensagem" class="mensagem" hidden></p>
+
+      <form id="form-hardware">
+        <input type="hidden" id="id">
+
+        <label for="nome">Nome</label>
+        <input type="text" id="nome" placeholder="Ex.: SSD 480GB">
+
+        <label for="categoria">Categoria</label>
+        <input type="text" id="categoria" placeholder="Ex.: Armazenamento">
+
+        <label for="marca">Marca</label>
+        <input type="text" id="marca" placeholder="Ex.: Crucial">
+
+        <label for="quantidade">Quantidade</label>
+        <input type="number" id="quantidade" min="0" placeholder="Ex.: 10">
+
+        <div class="botoes-form">
+          <button type="submit" id="btn-salvar">Cadastrar</button>
+          <button type="button" id="btn-cancelar" hidden>Cancelar edição</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="listagem">
+      <h2>Itens em estoque</h2>
+      <div id="lista"></div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Programação Web - IFMT</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
